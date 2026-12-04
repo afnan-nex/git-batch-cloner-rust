@@ -1,0 +1,19 @@
+# Rust / Cargo
+target/
+Cargo.lock
+
+# Node / Vite
+ui-web/node_modules/
+ui-web/dist/
+
+# Tauri build artifacts
+src-tauri/gen/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.db
+*.db-wal
+*.db-shm
+.vscode/
+.idea/

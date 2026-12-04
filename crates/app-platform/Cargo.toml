@@ -1,0 +1,12 @@
+[package]
+name = "app-platform"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+thiserror.workspace = true
+
+[target.'cfg(target_os = "windows")'.dependencies]
+winreg = "0.52"
