@@ -81,7 +81,9 @@ where
     F: FnMut(String) + Send,
 {
     tokio::fs::create_dir_all(dest_path).await?;
-    on_progress(format!("[Archive] Downloading snapshot for {repo_full_name}..."));
+    on_progress(format!(
+        "[Archive] Downloading snapshot for {repo_full_name}..."
+    ));
 
     let archive_url = format!("https://github.com/{repo_full_name}/archive/HEAD.tar.gz");
     let client = Client::builder()
@@ -200,9 +202,11 @@ where
     F: FnMut(String) + Send,
 {
     let clone_url = match token.filter(|t| !t.trim().is_empty()) {
-        Some(t) if repo_url.starts_with("https://github.com/") => {
-            repo_url.replacen("https://github.com/", &format!("https://{}@github.com/", t.trim()), 1)
-        }
+        Some(t) if repo_url.starts_with("https://github.com/") => repo_url.replacen(
+            "https://github.com/",
+            &format!("https://{}@github.com/", t.trim()),
+            1,
+        ),
         _ => repo_url.to_string(),
     };
 

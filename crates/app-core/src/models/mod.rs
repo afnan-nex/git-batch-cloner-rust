@@ -171,14 +171,35 @@ pub struct CloneErrorItem {
 #[ts(export, export_to = "../../../ui-web/src/bindings/")]
 #[serde(tag = "type", rename_all = "camelCase")]
 pub enum CloneProgressEvent {
-    Start { total: usize },
-    Fetching { source: String },
-    Cloning { repo: String },
-    Progress { repo: String, line: String },
-    Cloned { repo: String, #[serde(rename = "destPath")] dest_path: String },
-    Skip { repo: String },
-    Error { source: Option<String>, repo: Option<String>, error: String },
-    Done { summary: CloneSummary },
+    Start {
+        total: usize,
+    },
+    Fetching {
+        source: String,
+    },
+    Cloning {
+        repo: String,
+    },
+    Progress {
+        repo: String,
+        line: String,
+    },
+    Cloned {
+        repo: String,
+        #[serde(rename = "destPath")]
+        dest_path: String,
+    },
+    Skip {
+        repo: String,
+    },
+    Error {
+        source: Option<String>,
+        repo: Option<String>,
+        error: String,
+    },
+    Done {
+        summary: CloneSummary,
+    },
 }
 
 /// Platform metadata exposed to the frontend.

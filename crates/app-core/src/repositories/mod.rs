@@ -125,11 +125,7 @@ pub fn add_repository(
     Ok(conn.last_insert_rowid())
 }
 
-pub fn update_repository(
-    db: &Database,
-    id: i64,
-    fields: &UpdateRepositoryFields,
-) -> AppResult<()> {
+pub fn update_repository(db: &Database, id: i64, fields: &UpdateRepositoryFields) -> AppResult<()> {
     let conn = db.lock()?;
     let ts = now_sql();
     let mut sets: Vec<&'static str> = Vec::new();
@@ -411,7 +407,15 @@ mod tests {
     #[test]
     fn crud_repositories_and_logs() {
         let db = Database::open_in_memory().unwrap();
-        let id = add_repository(&db, "afnan-nex", "user", "afnan-nex", None, Some("/tmp/afnan-nex")).unwrap();
+        let id = add_repository(
+            &db,
+            "afnan-nex",
+            "user",
+            "afnan-nex",
+            None,
+            Some("/tmp/afnan-nex"),
+        )
+        .unwrap();
         let all = get_all_repositories(&db).unwrap();
         assert_eq!(all.len(), 1);
         assert_eq!(all[0].source, "afnan-nex");
@@ -419,7 +423,16 @@ mod tests {
         mark_repo_cloned(&db, id, "afnan-nex/demo", Some("/tmp/afnan-nex/demo")).unwrap();
         assert!(is_repo_cloned(&db, id, "afnan-nex/demo").unwrap());
 
-        add_log(&db, Some(id), Some("afnan-nex/demo"), None, "clone", "success", Some("ok")).unwrap();
+        add_log(
+            &db,
+            Some(id),
+            Some("afnan-nex/demo"),
+            None,
+            "clone",
+            "success",
+            Some("ok"),
+        )
+        .unwrap();
         let stats = get_stats(&db).unwrap();
         assert_eq!(stats.repos, 1);
         assert_eq!(stats.cloned, 1);

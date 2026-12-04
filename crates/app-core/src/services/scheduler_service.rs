@@ -1,8 +1,6 @@
 use crate::db::Database;
 use crate::models::{CloneProgressEvent, CloneSummary, ScheduledJob};
-use crate::repositories::{
-    get_pending_scheduled_jobs, get_setting, mark_scheduled_job_done,
-};
+use crate::repositories::{get_pending_scheduled_jobs, get_setting, mark_scheduled_job_done};
 use crate::services::clone_service::CloneManager;
 use chrono::DateTime;
 use std::sync::Arc;
@@ -40,21 +38,14 @@ impl SchedulerService {
         }
     }
 
-    pub async fn start<F>(
-        &self,
-        db: Database,
-        clone_manager: CloneManager,
-        emit: F,
-    ) where
+    pub async fn start<F>(&self, db: Database, clone_manager: CloneManager, emit: F)
+    where
         F: Fn(SchedulerEvent) + Send + Sync + 'static,
     {
         self.stop().await;
 
-        let auto_checking = get_setting(&db, "auto_checking")
-            .ok()
-            .flatten()
-            .as_deref()
-            != Some("0");
+        let auto_checking =
+            get_setting(&db, "auto_checking").ok().flatten().as_deref() != Some("0");
 
         if !auto_checking {
             return;
@@ -140,7 +131,10 @@ impl SchedulerService {
 }
 
 fn compute_initial_delay_ms(db: &Database, interval_ms: u64) -> u64 {
-    let last_raw = get_setting(db, "last_check_time").ok().flatten().unwrap_or_default();
+    let last_raw = get_setting(db, "last_check_time")
+        .ok()
+        .flatten()
+        .unwrap_or_default();
     if last_raw.trim().is_empty() {
         return 10_000;
     }

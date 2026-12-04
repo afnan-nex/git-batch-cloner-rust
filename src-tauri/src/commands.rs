@@ -26,14 +26,20 @@ pub struct AppState {
 #[derive(Clone, Serialize)]
 #[serde(tag = "type", rename_all = "camelCase")]
 pub enum MainEvent {
-    Snackbar { message: String },
+    Snackbar {
+        message: String,
+    },
     #[serde(rename = "clone:start")]
     CloneStart,
     #[serde(rename = "clone:done")]
     CloneDone,
     #[serde(rename = "clone:error")]
-    CloneError { error: String },
-    CloneProgress { data: CloneProgressEvent },
+    CloneError {
+        error: String,
+    },
+    CloneProgress {
+        data: CloneProgressEvent,
+    },
 }
 
 fn err_str(e: impl std::fmt::Display) -> String {
@@ -64,7 +70,12 @@ pub fn notify_summary(app: &AppHandle, summary: &CloneSummary) {
         .show();
 }
 
-pub fn start_scheduler_with_bridge(app: AppHandle, db: Database, clone_manager: CloneManager, scheduler: SchedulerService) {
+pub fn start_scheduler_with_bridge(
+    app: AppHandle,
+    db: Database,
+    clone_manager: CloneManager,
+    scheduler: SchedulerService,
+) {
     tauri::async_runtime::spawn(async move {
         let app_emit = app.clone();
         scheduler

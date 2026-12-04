@@ -53,7 +53,11 @@ impl CloneManager {
     }
 
     /// Run a batch clone job across all enabled repositories.
-    pub async fn run_clone_job<F>(&self, db: &Database, mut on_progress: F) -> AppResult<CloneSummary>
+    pub async fn run_clone_job<F>(
+        &self,
+        db: &Database,
+        mut on_progress: F,
+    ) -> AppResult<CloneSummary>
     where
         F: FnMut(CloneProgressEvent) + Send,
     {

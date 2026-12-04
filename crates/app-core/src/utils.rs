@@ -19,10 +19,7 @@ pub fn parse_github_input(input: &str) -> Option<ParsedGitHubInput> {
         if url.host_str() != Some("github.com") {
             return None;
         }
-        let parts: Vec<&str> = url
-            .path_segments()?
-            .filter(|s| !s.is_empty())
-            .collect();
+        let parts: Vec<&str> = url.path_segments()?.filter(|s| !s.is_empty()).collect();
         if parts.is_empty() {
             return None;
         }

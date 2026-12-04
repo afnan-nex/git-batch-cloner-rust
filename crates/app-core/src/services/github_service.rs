@@ -20,9 +20,7 @@ struct ApiUser {
 }
 
 fn build_client() -> AppResult<Client> {
-    Ok(Client::builder()
-        .timeout(Duration::from_secs(15))
-        .build()?)
+    Ok(Client::builder().timeout(Duration::from_secs(15)).build()?)
 }
 
 /// Fetch all repositories for a GitHub user/org (paginated), falling back to HTML scraping on rate limit.
@@ -87,10 +85,14 @@ async fn fetch_user_repos_page(
     let status = resp.status();
 
     if status == StatusCode::NOT_FOUND {
-        return Err(AppError::GitHub(format!("User \"{username}\" not found (404)")));
+        return Err(AppError::GitHub(format!(
+            "User \"{username}\" not found (404)"
+        )));
     }
     if status == StatusCode::UNAUTHORIZED {
-        return Err(AppError::GitHub("Invalid GitHub token (401 Unauthorized)".into()));
+        return Err(AppError::GitHub(
+            "Invalid GitHub token (401 Unauthorized)".into(),
+        ));
     }
     if status == StatusCode::FORBIDDEN {
         let retry_after = resp
@@ -117,7 +119,10 @@ async fn fetch_user_repos_page(
         )));
     }
     if !status.is_success() {
-        return Err(AppError::GitHub(format!("GitHub API error: HTTP {}", status.as_u16())));
+        return Err(AppError::GitHub(format!(
+            "GitHub API error: HTTP {}",
+            status.as_u16()
+        )));
     }
 
     let items: Vec<ApiRepo> = resp.json().await?;
@@ -249,7 +254,10 @@ pub async fn fetch_single_repo(
         )));
     }
     if !status.is_success() {
-        return Err(AppError::GitHub(format!("GitHub API error: HTTP {}", status.as_u16())));
+        return Err(AppError::GitHub(format!(
+            "GitHub API error: HTTP {}",
+            status.as_u16()
+        )));
     }
 
     let item: ApiRepo = resp.json().await?;

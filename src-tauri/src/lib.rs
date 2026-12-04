@@ -179,10 +179,8 @@ fn setup_tray(app: &tauri::AppHandle) -> tauri::Result<()> {
                     let app_prog = app_handle.clone();
                     match cm
                         .run_clone_job(&db, move |p| {
-                            let _ = app_prog.emit(
-                                "main:event",
-                                MainEvent::CloneProgress { data: p },
-                            );
+                            let _ =
+                                app_prog.emit("main:event", MainEvent::CloneProgress { data: p });
                         })
                         .await
                     {
